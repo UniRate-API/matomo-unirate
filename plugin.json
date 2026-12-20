@@ -1,0 +1,26 @@
+{
+  "name": "UniRate",
+  "description": "Live currency exchange rates on your Matomo dashboard and a currency conversion API, powered by UniRate API.",
+  "version": "0.1.0",
+  "theme": false,
+  "require": {
+    "matomo": ">=5.0.0-b1,<6.0.0-b1",
+    "php": ">=7.2.5"
+  },
+  "authors": [
+    {
+      "name": "UniRate API",
+      "email": "rob@unirateapi.com",
+      "homepage": "https://unirateapi.com"
+    }
+  ],
+  "support": {
+    "email": "rob@unirateapi.com",
+    "issues": "https://github.com/UniRate-API/matomo-unirate/issues",
+    "docs": "https://unirateapi.com",
+    "source": "https://github.com/UniRate-API/matomo-unirate"
+  },
+  "homepage": "https://unirateapi.com",
+  "license": "GPL-3.0+",
+  "keywords": ["currency", "exchange-rates", "forex", "conversion", "ecommerce", "widget"]
+}

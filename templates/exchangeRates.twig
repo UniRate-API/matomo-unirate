@@ -1,0 +1,23 @@
+<div class="widgetBody uniRateWidget">
+    {% if error %}
+        <p class="alert alert-warning">{{ error }}</p>
+        {% if isSuperUser %}
+            <p>Set the key under Administration &gt; System &gt; General settings &gt; UniRate.</p>
+        {% endif %}
+    {% else %}
+        <table class="dataTable">
+            <thead>
+                <tr><th>1 {{ base }} =</th><th style="text-align:right">Rate</th></tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ row.code }}</td>
+                    <td style="text-align:right">{% if row.rate is not null %}{{ row.rate|number_format(4) }}{% else %}n/a{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    <p style="margin-top:8px;font-size:11px">Rates by <a href="https://unirateapi.com" target="_blank" rel="noreferrer noopener">UniRate API</a>, cached for 30 minutes.</p>
+</div>

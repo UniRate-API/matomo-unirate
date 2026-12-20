@@ -1,0 +1,20 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.3"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Lint + offline unit tests (no dependencies)
+        run: >
+          docker run --rm --network none -v "$PWD":/w:ro -w /w php:${{ matrix.php }}-cli
+          sh -c 'for f in $(find . -name "*.php"); do php -l "$f" >/dev/null || exit 1; done; php tests/run.php'
+      - name: plugin.json is valid
+        run: jq -e '.name == "UniRate" and .homepage and .license' plugin.json
